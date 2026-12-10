@@ -1,0 +1,28 @@
+{{#> auth-layout title="Sign Up" switchText="Already have an account?" switchLink="Sign in" switchHref="signin.html"}}
+  <div class="mb-7 text-center">
+    <h1 class="mb-1.5 text-[1.375rem] leading-tight font-semibold text-default">Create your account</h1>
+    <p class="mb-0 text-sm text-subtle">Start tracking your traffic and revenue.</p>
+  </div>
+
+  <form action="{{@root.root}}index.html" class="space-y-5">
+    <div class="form-field">
+      <label for="name" class="form-label text-subtle">Full name</label>
+      <input type="text" class="form-control" id="name" name="name" placeholder="John Carter" autocomplete="name" required />
+    </div>
+    <div class="form-field">
+      <label for="email" class="form-label text-subtle">Email</label>
+      <input type="email" class="form-control" id="email" name="email" placeholder="you@company.com" autocomplete="email" required />
+    </div>
+    <div class="form-field">
+      <label for="password" class="form-label text-subtle">Password</label>
+      {{> password-field id="password" placeholder="At least 8 characters" autocomplete="new-password"}}
+    </div>
+
+    <div class="form-check items-start gap-2 text-sm">
+      <input type="checkbox" class="form-check-input mt-0.5" id="terms" name="terms" required />
+      <label for="terms" class="form-check-label text-subtle">I agree to the <a href="#" class="link link-hover text-primary">Terms</a> and <a href="#" class="link link-hover text-primary">Privacy Policy</a></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-full">Create account</button>
+  </form>
+{{/auth-layout}}

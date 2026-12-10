@@ -1,0 +1,223 @@
+{
+  "name": "Dashdark X",
+  "description": "Dashdark X — a dark analytics dashboard template built with Hummingbird UI and Tailwind CSS.",
+  "user": {
+    "name": "John Carter",
+    "firstName": "John",
+    "avatar": "image/1.png"
+  },
+  "nav": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "icon": "house",
+      "children": [
+        {
+          "name": "Analytics",
+          "page": "analytics",
+          "href": "index.html"
+        },
+        {
+          "name": "eCommerce"
+        },
+        {
+          "name": "CRM"
+        },
+        {
+          "name": "Projects"
+        }
+      ]
+    },
+    {
+      "id": "authentication",
+      "name": "Authentication",
+      "icon": "lock",
+      "children": [
+        {
+          "name": "Sign In",
+          "page": "signin",
+          "href": "signin.html"
+        },
+        {
+          "name": "Sign Up",
+          "page": "signup",
+          "href": "signup.html"
+        }
+      ]
+    },
+    {
+      "name": "Features",
+      "icon": "star"
+    },
+    {
+      "name": "Users",
+      "icon": "user"
+    },
+    {
+      "name": "Pricing",
+      "icon": "dollar-sign"
+    },
+    {
+      "name": "Integrations",
+      "icon": "puzzle-piece"
+    },
+    {
+      "divider": true
+    },
+    {
+      "name": "Settings",
+      "icon": "gear"
+    },
+    {
+      "name": "Template pages",
+      "icon": "w"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Pageviews",
+      "icon": "eye",
+      "value": "50.8K",
+      "change": "28.4%",
+      "up": true
+    },
+    {
+      "label": "Monthly users",
+      "icon": "user",
+      "value": "23.6K",
+      "change": "12.6%",
+      "up": false
+    },
+    {
+      "label": "New sign ups",
+      "icon": "circle-plus",
+      "value": "756",
+      "change": "3.1%",
+      "up": true
+    },
+    {
+      "label": "Subscriptions",
+      "icon": "star",
+      "value": "2.3K",
+      "change": "11.3%",
+      "up": true
+    }
+  ],
+  "devices": [
+    {
+      "label": "Desktop users",
+      "value": "15,624",
+      "color": "#cb3cff"
+    },
+    {
+      "label": "Phone app users",
+      "value": "5,546",
+      "color": "#9a91fb"
+    },
+    {
+      "label": "Laptop users",
+      "value": "2,478",
+      "color": "#00c2ff"
+    }
+  ],
+  "orders": [
+    {
+      "id": "#1532",
+      "date": "Dec 30, 10:06 AM",
+      "paid": true,
+      "total": "$ 329.40",
+      "selected": true
+    },
+    {
+      "id": "#1531",
+      "date": "Dec 29, 2:59 AM",
+      "paid": false,
+      "total": "$ 117.24"
+    },
+    {
+      "id": "#1530",
+      "date": "Dec 29, 12:54 AM",
+      "paid": false,
+      "total": "$ 52.16"
+    },
+    {
+      "id": "#1529",
+      "date": "Dec 28, 2:32 PM",
+      "paid": true,
+      "total": "$ 350.52",
+      "selected": true
+    },
+    {
+      "id": "#1528",
+      "date": "Dec 27, 2:20 PM",
+      "paid": false,
+      "total": "$ 246.78"
+    },
+    {
+      "id": "#1527",
+      "date": "Dec 26, 9:48 AM",
+      "paid": true,
+      "total": "$ 64.00",
+      "selected": true
+    }
+  ],
+  "countries": [
+    {
+      "name": "United States",
+      "share": 30,
+      "color": "#cb3cff",
+      "bar": 39
+    },
+    {
+      "name": "United Kingdom",
+      "share": 20,
+      "color": "#aeb9e1",
+      "bar": 21
+    },
+    {
+      "name": "Canada",
+      "share": 20,
+      "color": "#9a91fb",
+      "bar": 21
+    },
+    {
+      "name": "Australia",
+      "share": 15,
+      "color": "#00c2ff",
+      "bar": 12
+    },
+    {
+      "name": "Spain",
+      "share": 15,
+      "color": "#d9e1fa",
+      "bar": 12
+    }
+  ],
+  "pins": [
+    {
+      "x": 14.8,
+      "y": 45.7
+    },
+    {
+      "x": 48.5,
+      "y": 33
+    },
+    {
+      "x": 65.8,
+      "y": 28.7
+    },
+    {
+      "x": 91.3,
+      "y": 20.2
+    },
+    {
+      "x": 54.6,
+      "y": 64.9
+    },
+    {
+      "x": 86.2,
+      "y": 86.2,
+      "color": "var(--color-info)"
+    }
+  ]
+}

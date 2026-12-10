@@ -1,0 +1,37 @@
+{{#if children}}
+  {{! group: Bootstrap collapse, open by default }}
+  <button
+    type="button"
+    class="list-group-item list-group-item-action group flex h-11.5 items-center gap-2 px-7 font-medium {{#if (eq id section)}}text-primary! [--list-group-hover-color:var(--color-primary)]{{/if}}"
+    data-bs-toggle="collapse"
+    data-bs-target="#nav-{{id}}"
+    aria-expanded="true"
+    aria-controls="nav-{{id}}"
+    aria-label="{{name}}"
+  >
+    {{> (concat 'icons/' icon) size=16 class="shrink-0"}}
+    <span >{{name}}</span>
+    {{> icons/chevron-down size=8 class="ms-auto transition-transform group-[.collapsed]:-rotate-90"}}
+  </button>
+  <div class="collapse show" id="nav-{{id}}">
+    <div class="flex flex-col gap-0 px-7 pb-1">
+      {{#each children}}
+        {{#if href}}
+          <a
+            href="{{@root.root}}{{href}}"
+            class="list-group-item list-group-item-action flex h-10.5 items-center rounded-xs border-s-[3px] border-transparent ps-3.5 {{#if (eq page ../current)}}active border-primary!{{/if}}"
+            {{#if (eq page ../current)}}aria-current="page"{{/if}}
+          >{{name}}</a>
+        {{else}}
+          <span class="list-group-item disabled flex h-10.5 items-center border-s-[3px] border-transparent ps-3.5" aria-disabled="true">{{name}}</span>
+        {{/if}}
+      {{/each}}
+    </div>
+  </div>
+{{else}}
+  {{! single item; no page yet → Hummingbird's disabled list item }}
+  <span class="list-group-item disabled flex h-11.5 items-center gap-2 px-7 font-medium" aria-disabled="true">
+    {{> (concat 'icons/' icon) size=16 class="shrink-0"}}
+    <span >{{name}}</span>
+  </span>
+{{/if}}

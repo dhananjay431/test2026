@@ -1,0 +1,12 @@
+<div class="dropdown">
+  <button type="button" class="btn btn-subtle-neutral {{#if small}}btn-sm{{/if}} gap-2 font-normal" data-bs-toggle="dropdown" aria-expanded="false">
+    {{> icons/calendar size=10 class="text-subtle"}}
+    <span data-select-label>{{label}}</span>
+    {{> icons/chevron-down size=8 class="ms-2 text-subtle"}}
+  </button>
+  <div class="dropdown-menu dropdown-menu-end">
+    {{#each (split options)}}
+      <button type="button" class="dropdown-item" data-select-option>{{this}}</button>
+    {{/each}}
+  </div>
+</div>

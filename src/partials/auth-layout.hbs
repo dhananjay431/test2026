@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    <main class="relative isolate flex min-h-dvh flex-col items-center overflow-hidden px-4 py-10 sm:px-6">
+      {{! backdrop: the dashboard's dotted world map under two soft brand glows }}
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <img src="{{@root.root}}image/world-dots.svg" alt="" class="absolute top-1/2 left-1/2 w-[72rem] max-w-none -translate-1/2 opacity-30" />
+        <span class="absolute -top-56 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]"></span>
+        <span class="absolute -right-40 -bottom-56 size-[30rem] rounded-full bg-info/15 blur-[140px]"></span>
+        <span class="absolute inset-0 bg-radial from-transparent from-25% to-default to-75%"></span>
+      </div>
+
+      <div class="my-auto w-full max-w-[25rem] py-8">
+        <div class="mb-8 flex justify-center">{{> logo}}</div>
+        <div class="card bg-subtle/85 backdrop-blur-md">
+          <div class="card-body sm:p-8">
+            {{> @partial-block}}
+          </div>
+        </div>
+        {{#if switchText}}
+          <p class="mt-6 mb-0 text-center text-sm text-subtle">
+            {{switchText}} <a href="{{@root.root}}{{switchHref}}" class="link link-hover text-primary">{{switchLink}}</a>
+          </p>
+        {{/if}}
+      </div>
+
+      <p class="mb-0 text-center text-xs text-subtle">
+        &copy; {{year}} {{@root.site.name}} · Designed by BRIX Templates · Made with
+        {{> icons/heart size=10 class="inline text-danger"}}<span class="sr-only">love</span> by
+        <a href="https://themewagon.com" target="_blank" rel="noopener" class="link link-hover text-subtle hover:text-default">ThemeWagon</a>
+      </p>
+    </main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

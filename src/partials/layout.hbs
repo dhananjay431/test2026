@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    {{! sidebar + content live in one centered, fixed-width frame so wide screens don't stretch the layout }}
+    <div class="mx-auto max-w-(--shell-width) lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]">
+      {{> sidebar}}
+      <div class="min-w-0">
+        {{! phones and tablets: compact app bar with the menu button }}
+        <div class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-subtle bg-default/90 px-4 backdrop-blur sm:px-6 lg:hidden">
+          {{> logo}}
+          <button type="button" class="btn btn-icon -me-2 text-subtle hover:text-default" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation">
+            {{> icons/bars size=18}}
+          </button>
+        </div>
+        <main class="px-4 pt-6 pb-12 sm:px-6 lg:px-12 lg:pt-10">
+          {{> @partial-block}}
+        </main>
+      </div>
+    </div>
+    <script type="module" src="/src/js/main.js"></script>
+    {{#if script}}<script type="module" src="/src/js/{{script}}.js"></script>{{/if}}
+  </body>
+</html>
