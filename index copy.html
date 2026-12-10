@@ -1,0 +1,207 @@
+{{#> layout page="analytics" section="dashboard" title="Analytics" script="dashboard"}}
+  {{! page header }}
+  <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+    <div>
+      <h1 class="mb-1.5 text-[1.375rem] leading-tight font-semibold">Welcome back, {{@root.site.user.firstName}}</h1>
+      <p class="mb-0 text-xs text-subtle">Measure your advertising ROI and report website traffic.</p>
+    </div>
+    <div class="flex gap-4">
+      <a href="#" class="btn btn-subtle-neutral">Export data {{> icons/arrow-down size=11}}</a>
+      <a href="#" class="btn btn-primary">Create report</a>
+    </div>
+  </div>
+
+  {{! stats }}
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    {{#each @root.site.stats}}
+      <div class="card">
+        <div class="card-body py-5">
+          <div class="flex h-5 items-center justify-between">
+            <span class="flex items-center gap-1.5">{{> (concat 'icons/' icon) size=12}} {{label}}</span>
+            {{> card-menu}}
+          </div>
+          <div class="mt-3 flex items-center gap-1.5">
+            <span class="text-2xl leading-none font-semibold text-default">{{value}}</span>
+            {{> delta change=change up=up}}
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  {{! revenue, profit, sessions }}
+  <div class="card mt-4 grid overflow-hidden xl:grid-cols-[minmax(0,1fr)_23.125rem]">
+    <section class="card-body flex flex-col sm:p-8" aria-labelledby="revenue-title">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 id="revenue-title" class="mb-2 text-sm font-normal text-subtle">Total revenue</h2>
+          <div class="flex items-center gap-1.5">
+            <span class="text-2xl leading-none font-semibold text-default">$240.8K</span>
+            {{> delta change="24.6%" up=true}}
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-primary"></span>Revenue</span>
+          <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-info"></span>Expenses</span>
+          {{> date-select label="Jan 2024 - Dec 2024" options="Jan 2024 - Dec 2024,Jan 2023 - Dec 2023" small=true}}
+        </div>
+      </div>
+      <div class="-mx-2 mt-6 h-[23rem] grow" id="revenue-chart" role="img" aria-label="Revenue and expenses by month, January to December 2024"></div>
+    </section>
+
+    <div class="grid divide-y divide-default border-t border-default md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-1 xl:divide-x-0 xl:divide-y xl:border-s xl:border-t-0">
+      <section class="card-body flex flex-col" aria-labelledby="profit-title">
+        <h2 id="profit-title" class="mb-2 flex items-center gap-1.5 text-sm font-normal text-subtle">{{> icons/chart-line size=12}} Total profit</h2>
+        <div class="flex items-center gap-1.5">
+          <span class="text-2xl leading-none font-semibold text-default">$144.6K</span>
+          {{> delta change="28.5%" up=true}}
+        </div>
+        <div class="-mx-1 mt-6 h-32" id="profit-chart" role="img" aria-label="Profit per hour, 12 AM to 11 PM"></div>
+        <div class="mt-auto flex items-center justify-between pt-6">
+          <span class="text-subtle">Last 12 months</span>
+          <a href="#" class="link link-hover text-xs text-primary">View report</a>
+        </div>
+      </section>
+      <section class="card-body flex flex-col" aria-labelledby="sessions-title">
+        <h2 id="sessions-title" class="mb-2 flex items-center gap-1.5 text-sm font-normal text-subtle">{{> icons/stopwatch size=12}} Total sessions</h2>
+        <div class="flex items-center gap-1.5">
+          <span class="text-2xl leading-none font-semibold text-default">400</span>
+          {{> delta change="16.8%" up=true}}
+        </div>
+        <div class="-mx-1 mt-6 h-32" id="sessions-chart" role="img" aria-label="Sessions per hour, 12 AM to 11 PM"></div>
+        <div class="mt-auto flex items-center justify-between gap-3 pt-6">
+          <span class="flex items-center gap-2">
+            <span class="badge badge-subtle-success gap-1 px-1.5 py-1 text-xs"><span class="size-1 rounded-full bg-current"></span>Live</span>
+            <span class="text-subtle">10k visitors</span>
+          </span>
+          <a href="#" class="link link-hover text-xs text-primary">View report</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {{! reports overview }}
+  <h2 class="mt-12 mb-4 text-[1.375rem] leading-tight font-semibold">Reports overview</h2>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    {{> date-select label="Select date" options="Last 7 days,Last 30 days,Last 12 months" small=true}}
+    <div class="flex gap-4">
+      <a href="#" class="btn btn-subtle-neutral">Export data {{> icons/arrow-down size=11}}</a>
+      <a href="#" class="btn btn-primary">Create report</a>
+    </div>
+  </div>
+
+  <div class="mt-4 grid gap-4 xl:grid-cols-2">
+    {{! users by device }}
+    <section class="card" aria-labelledby="device-title">
+      <div class="card-body flex h-full flex-col">
+        <div class="relative mx-auto mt-4 h-37 w-full max-w-[17.5rem]">
+          <div class="absolute inset-0" id="device-chart" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 text-center">
+            <p class="mb-1 text-4xl leading-none text-default">23,648</p>
+            <h2 id="device-title" class="mb-0 text-sm font-normal text-subtle">Users by device</h2>
+          </div>
+        </div>
+        <ul class="mt-auto mb-0 list-none space-y-5 ps-0 pt-10 sm:px-4">
+          {{#each @root.site.devices}}
+            <li class="flex items-center justify-between gap-4">
+              <span class="flex items-center gap-2.5 text-sm"><span class="size-1.5 rounded-full" style="background:{{color}}"></span>{{label}}</span>
+              <span class="text-base text-default">{{value}}</span>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+    </section>
+
+    {{! recent orders }}
+    <section class="card overflow-hidden" aria-labelledby="orders-title">
+      <div class="card-body flex items-center justify-between gap-4 pb-4">
+        <h2 id="orders-title" class="mb-0 text-base font-medium text-default">Recent orders</h2>
+        {{> date-select label="Jan 2024" options="Jan 2024,Dec 2023,Nov 2023" small=true}}
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table min-w-[30rem]" data-orders>
+          <thead>
+            <tr class="h-11">
+              <th scope="col" class="ps-6">
+                <label class="flex items-center gap-2 font-medium">
+                  <input type="checkbox" class="form-check-input" data-orders-all aria-label="Select all orders" />
+                  Order
+                </label>
+              </th>
+              <th scope="col" class="font-medium"><span class="flex items-center gap-1.5">{{> icons/calendar size=10 class="text-subtle"}} Date</span></th>
+              <th scope="col" class="font-medium"><span class="flex items-center gap-1.5">{{> icons/square-check size=10 class="text-subtle"}} Status</span></th>
+              <th scope="col" class="pe-6 text-end font-medium">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each @root.site.orders}}
+              <tr class="h-11.5 {{#if selected}}table-active{{/if}}">
+                <td class="ps-6">
+                  <label class="flex items-center gap-2 text-default">
+                    <input type="checkbox" class="form-check-input" {{#if selected}}checked{{/if}} aria-label="Select order {{id}}" />
+                    {{id}}
+                  </label>
+                </td>
+                <td>{{date}}</td>
+                <td>
+                  {{#if paid}}
+                    <span class="badge badge-subtle-success gap-1 px-1.5 py-1 text-xs"><span class="size-1 rounded-full bg-current"></span>Paid</span>
+                  {{else}}
+                    <span class="badge badge-subtle-warning gap-1 px-1.5 py-1 text-xs"><span class="size-1 rounded-full bg-current"></span>Pending</span>
+                  {{/if}}
+                </td>
+                <td class="pe-6 text-end">{{total}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  {{! users by country }}
+  <section class="card mt-4" aria-labelledby="country-title">
+    <div class="card-body grid items-center gap-10 xl:grid-cols-[17.5rem_minmax(0,1fr)] xl:gap-16">
+      <div>
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="country-title" class="mb-1 text-base font-medium text-default">Users by country</h2>
+            <div class="flex items-center gap-1.5">
+              <span class="text-2xl leading-none font-semibold text-default">12.4 K</span>
+              {{> delta change="28.5%" up=true}}
+            </div>
+          </div>
+          <a href="#" class="btn btn-subtle-neutral mt-4">Export {{> icons/arrow-down size=11}}</a>
+        </div>
+        <ul class="mt-6 mb-0 list-none space-y-4 ps-0">
+          {{#each @root.site.countries}}
+            <li class="flex items-end justify-between gap-6">
+              <div class="grow">
+                <span class="text-xs">{{name}}</span>
+                <div class="progress mt-1.5" role="progressbar" aria-label="{{name}}" aria-valuenow="{{share}}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: {{bar}}%; --progress-bar-bg: {{color}}"></div>
+                </div>
+              </div>
+              <span class="text-xs">{{share}}%</span>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="relative aspect-[98/47] w-full">
+        <img src="{{@root.root}}image/world-dots.svg" alt="World map of users by country" class="absolute inset-0 size-full" />
+        {{#each @root.site.pins}}
+          <span class="map-pin" style="left: {{x}}%; top: {{y}}%{{#if color}}; --pin: {{color}}{{/if}}" aria-hidden="true"></span>
+        {{/each}}
+        {{! highlighted country }}
+        <div class="absolute end-[4%] top-[28%] hidden items-center gap-3 rounded-lg bg-subtle/80 px-4 py-3 shadow-xl backdrop-blur-sm sm:flex">
+          <svg width="18" height="36" viewBox="0 0 18 36" class="text-info" aria-hidden="true"><path d="M15 3 A 24 24 0 0 0 3 33" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
+          <div class="leading-tight">
+            <p class="mb-0 text-xl text-default">1.86 K</p>
+            <p class="mb-0 text-xs text-subtle">Australia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{{/layout}}
